@@ -1,103 +1,228 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Noodle House | Delicious Noodles</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
 
-    <!-- Navigation -->
-    <header>
-        <nav class="navbar">
-            <h1 class="logo">🍜 Noodle House</h1>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#menu">Menu</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <a href="#menu" class="cart-button">Order Now</a>
-        </nav>
-    </header>
+body {
+    background: #fffaf3;
+    color: #30221d;
+}
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <p class="tagline">FRESH • HOT • DELICIOUS</p>
-            <h2>A Bowl Full of<br>Happiness!</h2>
-            <p>Enjoy delicious noodles made with fresh ingredients
-               and unforgettable flavors.</p>
-            <a href="#menu" class="main-button">Explore Menu</a>
-        </div>
-    </section>
+/* Navigation */
+header {
+    background: #291811;
+    padding: 18px 7%;
+}
 
-    <!-- Menu Section -->
-    <section class="menu" id="menu">
-        <h2>Our Delicious Menu</h2>
-        <p class="subtitle">Choose your favorite bowl!</p>
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        <div class="food-container">
+.logo {
+    color: #ffb347;
+    font-size: 26px;
+}
 
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600" alt="Chicken ramen">
-                <h3>Chicken Ramen</h3>
-                <p>Rich broth with tender chicken and noodles.</p>
-                <h4>Rs. 650</h4>
-                <button onclick="addToCart('Chicken Ramen', 650)">Add to Cart</button>
-            </div>
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
 
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?w=600" alt="Spicy noodles">
-                <h3>Spicy Noodles</h3>
-                <p>Hot and spicy noodles with fresh vegetables.</p>
-                <h4>Rs. 550</h4>
-                <button onclick="addToCart('Spicy Noodles', 550)">Add to Cart</button>
-            </div>
+.navbar ul a {
+    color: white;
+    text-decoration: none;
+}
 
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?w=600" alt="Vegetable noodles">
-                <h3>Veggie Noodles</h3>
-                <p>Healthy noodles loaded with fresh vegetables.</p>
-                <h4>Rs. 450</h4>
-                <button onclick="addToCart('Veggie Noodles', 450)">Add to Cart</button>
-            </div>
+.navbar ul a:hover {
+    color: #ffb347;
+}
 
-        </div>
-    </section>
+.cart-button, .main-button {
+    display: inline-block;
+    background: #e85d04;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
 
-    <!-- Cart Section -->
-    <section class="cart" id="cart">
-        <h2>🛒 Your Shopping Cart</h2>
-        <div id="cart-items">
-            <p>Your cart is empty.</p>
-        </div>
-        <h3>Total: Rs. <span id="total">0</span></h3>
-        <button onclick="checkout()" class="main-button">Place Order</button>
-    </section>
+.cart-button:hover, .main-button:hover {
+    background: #c44700;
+}
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <h2>About Noodle House</h2>
-        <p>We serve delicious, freshly prepared noodles using
-           quality ingredients. Every bowl is made with love!</p>
-    </section>
+/* Hero */
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    color: white;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.2)),
+        url("https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=1600")
+        center/cover;
+}
 
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <h2>Contact Us</h2>
-        <p>Have a question? We'd love to hear from you!</p>
-        <p>Email: hello@noodlehouse.com</p>
-        <p>Phone: 0300-1234567</p>
-    </section>
+.hero-content {
+    max-width: 520px;
+}
 
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 Noodle House. Made with ❤️ for noodle lovers.</p>
-    </footer>
+.tagline {
+    color: #ffb347;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
 
-    <script src="script.js"></script>
-</body>
-</html>
+.hero h2 {
+    font-size: 58px;
+    margin: 18px 0;
+}
+
+.hero p {
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* Menu */
+.menu {
+    padding: 75px 7%;
+    text-align: center;
+}
+
+.menu h2, .cart h2, .about h2, .contact h2 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    padding-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.09);
+    transition: transform .3s;
+}
+
+.food-card:hover {
+    transform: translateY(-8px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.food-card h3 {
+    margin: 18px 10px 8px;
+    font-size: 22px;
+}
+
+.food-card p {
+    color: #777;
+    padding: 0 15px;
+    line-height: 1.5;
+}
+
+.food-card h4 {
+    color: #e85d04;
+    font-size: 21px;
+    margin: 15px;
+}
+
+.food-card button {
+    background: #e85d04;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.food-card button:hover {
+    background: #c44700;
+}
+
+/* Cart */
+.cart {
+    background: #fff0dc;
+    padding: 65px 8%;
+    text-align: center;
+}
+
+#cart-items {
+    margin: 25px 0;
+    line-height: 2;
+}
+
+.cart h3 {
+    margin-bottom: 20px;
+}
+
+/* About and Contact */
+.about, .contact {
+    text-align: center;
+    padding: 65px 10%;
+}
+
+.about {
+    background: white;
+}
+
+.about p, .contact p {
+    line-height: 1.8;
+    color: #666;
+}
+
+/* Footer */
+footer {
+    background: #291811;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+/* Mobile design */
+@media (max-width: 768px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .navbar ul {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h2 {
+        font-size: 40px;
+    }
+
+    .food-container {
+        grid-template-columns: 1fr;
+    }
+}
